@@ -1,0 +1,85 @@
+@startuml
+
+class Bulletin {
+  + moyenneGenerale : float
+  + rangClasse : int
+  + appreciation : String
+}
+
+class AnneeScolaire {
+  + annee : String
+  + dateDebut : Date
+  + dateFin : Date
+}
+
+class Eleve {
+  + idEleve : int
+  + nom : String
+  + prenom : String
+  + dateNaissance : Date
+  + adresse : String
+  + telephoneParent : String
+}
+
+class Inscription {
+  + niveauEtude : String
+}
+
+class AffectationEleve {
+  + dateAffectation : Date
+}
+
+class Niveau {
+  + idNiveau : int
+  + nomNiveau : String
+}
+
+class Classe {
+  + idClasse : int
+  + nomClasse : String
+  + capaciteMax : int
+}
+
+class Matiere {
+  + idMatiere : int
+  + nomMatiere : String
+}
+
+class Note {
+  + valeur : float
+  + trimestre : int
+  + coefficient : int
+}
+
+class Enseignant {
+  + code : String
+  + nom : String
+  + prenom : String
+  + telephone : String
+  + nomUtilisateur : String
+  + motDePasse : String
+}
+
+' 🔗 Relations
+
+Bulletin "1" -- "1" Eleve
+Bulletin "1" -- "1" AnneeScolaire
+
+AnneeScolaire "1" -- "0..*" Inscription
+Eleve "1" -- "0..*" Inscription
+
+Inscription "1" -- "1" Niveau
+Inscription "1" -- "1" AffectationEleve
+
+AffectationEleve "1" -- "1" Classe
+
+Niveau "1" -- "1..*" Classe
+
+Classe "1" -- "0..*" Matiere
+Matiere "1" -- "0..*" Note
+
+Eleve "1" -- "0..*" Note
+
+Enseignant "1" -- "0..*" Matiere
+
+@enduml
